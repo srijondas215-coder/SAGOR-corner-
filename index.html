@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="title" content="SAGOR Corner - Free Online Image Corner Rounding Tool" />
+  <meta name="description" content="SAGOR Corner is a free online tool where you can upload your image and round its corners instantly. Fast, mobile-friendly, and SEO optimized." />
+  <meta name="keywords" content="round corners image, image corner maker, online photo editor, SAGOR Corner, free tool" />
+  <meta name="author" content="SAGOR Corner" />
+  <title>SAGOR Corner - Round Image Corners Online Free</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af, #515bd4);
+      background-size: 400% 400%;
+      animation: gradient 12s ease infinite;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+    @keyframes gradient {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      text-shadow: 1px 1px 5px rgba(0,0,0,0.4);
+    }
+    .container {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 20px;
+      max-width: 500px;
+      margin: auto;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    input[type="file"], input[type="range"] {
+      margin: 15px 0;
+    }
+    .btn {
+      background: #fff;
+      color: #dd2a7b;
+      padding: 10px 20px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    .btn:hover {
+      transform: scale(1.05);
+      background: #f58529;
+      color: #fff;
+    }
+    canvas, img {
+      max-width: 100%;
+      border-radius: 10px;
+      margin-top: 15px;
+    }
+    /* Placeholder for ads */
+    .ad-banner {
+      margin: 20px 0;
+      padding: 10px;
+      background: rgba(0,0,0,0.3);
+      border-radius: 12px;
+      font-size: 0.9rem;
+    }
+    .social-bar {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+    .social-bar a {
+      color: #fff;
+      font-size: 1.4rem;
+      transition: 0.3s;
+    }
+    .social-bar a:hover {
+      transform: scale(1.2);
+      color: #f58529;
+    }
+  </style>
+</head>
+<body>
+  <h1>🌐 SAGOR Corner</h1>
+  <p>Upload your image & round the corners instantly!</p>
+
+  <div class="container">
+    <!-- Ad Placeholder -->
+    <div class="ad-banner">[ Native Banner Ad Here ]</div>
+
+    <input type="file" id="upload" accept="image/*" />
+    <br>
+    <label>Corner Radius: <span id="radiusValue">30</span>px</label><br>
+    <input type="range" id="radius" min="0" max="200" value="30" />
+
+    <canvas id="canvas"></canvas>
+    <br>
+    <button class="btn" id="downloadBtn">Download Image</button>
+
+    <!-- Social Ads -->
+    <div class="social-bar">
+      <a href="#">👍</a>
+      <a href="#">💬</a>
+      <a href="#">🔗</a>
+    </div>
+  </div>
+
+  <script>
+    const upload = document.getElementById("upload");
+    const radiusInput = document.getElementById("radius");
+    const radiusValue = document.getElementById("radiusValue");
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+    const downloadBtn = document.getElementById("downloadBtn");
+
+    let img = new Image();
+
+    upload.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        img.onload = () => drawImage();
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    radiusInput.addEventListener("input", () => {
+      radiusValue.textContent = radiusInput.value;
+      if (img.src) drawImage();
+    });
+
+    function drawImage() {
+      canvas.width = img.width;
+      canvas.height = img.height;
+      let r = parseInt(radiusInput.value);
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.save();
+      roundRect(ctx, 0, 0, canvas.width, canvas.height, r);
+      ctx.clip();
+      ctx.drawImage(img, 0, 0);
+      ctx.restore();
+    }
+
+    function roundRect(ctx, x, y, width, height, radius) {
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + width - radius, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+      ctx.lineTo(x + width, y + height - radius);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+      ctx.lineTo(x + radius, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+    }
+
+    downloadBtn.addEventListener("click", () => {
+      if (!img.src) return;
+      const link = document.createElement("a");
+      link.download = "rounded-image.png";
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    });
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="title" content="SAGOR Corner - Free Online Image Corner Rounding Tool" />
+  <meta name="description" content="SAGOR Corner is a free online tool where you can upload your image, preview live rounded corners, and download as transparent PNG." />
+  <meta name="keywords" content="round corners image, transparent background, image editor, SAGOR Corner" />
+  <meta name="author" content="SAGOR Corner" />
+  <title>SAGOR Corner - Round Image Corners Online</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af, #515bd4);
+      background-size: 400% 400%;
+      animation: gradient 12s ease infinite;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+    @keyframes gradient {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+    h1 { font-size: 2rem; margin-bottom: 10px; text-shadow: 1px 1px 5px rgba(0,0,0,0.4); }
+    .container {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 20px;
+      max-width: 500px;
+      margin: auto;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    input[type="file"], input[type="range"] { margin: 15px 0; }
+    .btn {
+      background: #fff;
+      color: #dd2a7b;
+      padding: 10px 20px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    .btn:hover {
+      transform: scale(1.05);
+      background: #f58529;
+      color: #fff;
+    }
+    canvas {
+      max-width: 100%;
+      margin-top: 15px;
+      background: transparent;
+    }
+    .ad-banner {
+      margin: 20px 0;
+      padding: 10px;
+      background: rgba(0,0,0,0.3);
+      border-radius: 12px;
+      font-size: 0.9rem;
+    }
+    .social-bar {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+    .social-bar a {
+      color: #fff;
+      font-size: 1.4rem;
+      transition: 0.3s;
+    }
+    .social-bar a:hover {
+      transform: scale(1.2);
+      color: #f58529;
+    }
+  </style>
+</head>
+<body>
+  <h1>🌐 SAGOR Corner</h1>
+  <p>Upload your image & preview rounded corners instantly!</p>
+
+  <div class="container">
+    <!-- Ad Placeholder -->
+    <div class="ad-banner">[ Native Banner Ad Here ]</div>
+
+    <input type="file" id="upload" accept="image/*" />
+    <br>
+    <label>Corner Radius: <span id="radiusValue">30</span>px</label><br>
+    <input type="range" id="radius" min="0" max="200" value="30" />
+
+    <canvas id="canvas"></canvas>
+    <br>
+    <button class="btn" id="downloadBtn">Download PNG</button>
+
+    <!-- Social Ads -->
+    <div class="social-bar">
+      <a href="#">👍</a>
+      <a href="#">💬</a>
+      <a href="#">🔗</a>
+    </div>
+  </div>
+
+  <script>
+    const upload = document.getElementById("upload");
+    const radiusInput = document.getElementById("radius");
+    const radiusValue = document.getElementById("radiusValue");
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+    const downloadBtn = document.getElementById("downloadBtn");
+
+    let img = new Image();
+
+    upload.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        img.onload = () => drawImage();
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    radiusInput.addEventListener("input", () => {
+      radiusValue.textContent = radiusInput.value;
+      if (img.src) drawImage();
+    });
+
+    function drawImage() {
+      canvas.width = img.width;
+      canvas.height = img.height;
+      let r = parseInt(radiusInput.value);
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.save();
+      roundRect(ctx, 0, 0, canvas.width, canvas.height, r);
+      ctx.clip();
+      ctx.drawImage(img, 0, 0);
+      ctx.restore();
+    }
+
+    function roundRect(ctx, x, y, width, height, radius) {
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + width - radius, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+      ctx.lineTo(x + width, y + height - radius);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+      ctx.lineTo(x + radius, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+    }
+
+    downloadBtn.addEventListener("click", () => {
+      if (!img.src) return;
+      const link = document.createElement("a");
+      link.download = "rounded-image.png";
+      // PNG automatically keeps transparent background
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    });
+  </script>
+</body>
+</html>
